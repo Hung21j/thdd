@@ -840,7 +840,7 @@ export const apiService = {
     }[];
     trueColumnLabel?: string;
     falseColumnLabel?: string;
-    pairs?: { left: string; right: string; leftImage?: string; rightImage?: string }[];
+    pairs?: { left?: string; right: string; leftImage?: string; rightImage?: string }[];
     explanation?: string;
     order?: number;
     createdBy?: string;

@@ -97,7 +97,7 @@ export const EditQuestionModal: React.FC<EditQuestionModalProps> = ({
         if (question.pairs && question.pairs.length > 0) {
           setMatchingPairs(
             question.pairs.map((p) => ({
-              left: p.left,
+              left: p.left || "",
               right: p.right,
               leftImage: p.leftImage || "",
               rightImage: p.rightImage || ""
@@ -282,21 +282,29 @@ export const EditQuestionModal: React.FC<EditQuestionModalProps> = ({
         }
     } else if (qType === "matching") {
       const validPairs = matchingPairs
-        .map((p) => ({
-          left: p.left.trim(),
-          right: p.right.trim(),
-          leftImage: p.leftImage?.trim() || undefined,
-          rightImage: p.rightImage?.trim() || undefined
-        }))
-        .filter((p) => p.left && p.right);
+        .map((p) => {
+          const leftTrim = p.left.trim();
+          const rightTrim = p.right.trim();
+          return {
+            ...(leftTrim ? { left: leftTrim } : {}),
+            right: rightTrim,
+            leftImage: p.leftImage?.trim() || undefined,
+            rightImage: p.rightImage?.trim() || undefined
+          };
+        })
+        .filter((p) => p.right);
 
-      if (validPairs.length < 2) {
-        setError("Vui lòng nhập tối thiểu 2 cặp ghép nối hợp lệ.");
+      const fullPairsCount = validPairs.filter((p) => Boolean(p.left)).length;
+      if (fullPairsCount < 2) {
+        setError("Vui lòng nhập tối thiểu 2 cặp ghép nối có đủ Vế trái và Vế phải (có thể thêm dòng chỉ có Vế phải làm đáp án gây nhiễu).");
         return;
       }
       finalPairs = validPairs;
       if (!finalAnswerText) {
-        finalAnswerText = validPairs.map((p) => `• ${p.left} ➔ ${p.right}`).join("\n");
+        finalAnswerText = validPairs
+          .filter((p) => Boolean(p.left))
+          .map((p) => `• ${p.left} ➔ ${p.right}`)
+          .join("\n");
       }
     }
 
@@ -688,7 +696,7 @@ export const EditQuestionModal: React.FC<EditQuestionModalProps> = ({
                         <div className="space-y-1">
                           <div className="flex items-center justify-between">
                             <span className="text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase font-mono">
-                              Vế trái (Thuật ngữ)
+                              Vế trái (để trống = gây nhiễu)
                             </span>
                             {p.leftImage ? (
                               <button
@@ -724,7 +732,7 @@ export const EditQuestionModal: React.FC<EditQuestionModalProps> = ({
                               type="text"
                               value={p.left}
                               onChange={(e) => handlePairChange(idx, "left", e.target.value)}
-                              placeholder="Thuật ngữ / Vế trái..."
+                              placeholder="Thuật ngữ / để trống nếu là đáp án gây nhiễu..."
                               className="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:border-indigo-500"
                             />
                           </div>

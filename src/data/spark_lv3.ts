@@ -175,7 +175,7 @@ export const SPARK_LEVEL3: IC3Question[] = [
       { key: "C", text: "Tắt hoặc vô hiệu hóa Bluetooth trên thiết bị của em" },
       { key: "D", text: "Khởi động lại (Reset) bộ chuyển đổi không dây (Wireless Adapter) trên thiết bị của em" }
     ],
-    correctKeys: ["A"]
+    correctKeys: ["D"]
   },
   {
     id: "spark-l3-ot1-12",
@@ -1707,13 +1707,14 @@ export const SPARK_LEVEL3: IC3Question[] = [
     program: "spark",
     subsetId: "OT3",
     questionNumber: 27,
-    type: "matching",
+    type: "yes_no",
     text: "Với mỗi câu phát biểu về cộng tác kỹ thuật số, hãy chọn Mục đích học tập hoặc Mục đích giải trí để xác định trường hợp sử dụng đúng.",
-    pairs: [
-      { left: "Thêm Emoji mặt cười vào tin nhắn của em", right: "Mục đích giải trí" },
-      { left: "Tham gia hội thảo video với giáo viên và các bạn cùng lớp", right: "Mục đích học tập" },
-      { left: "Chia sẻ video hài hước cho bạn cùng lớp về một con gấu đang nằm trên băng", right: "Mục đích giải trí" }
-    ]
+    statements: [
+      { text: "Thêm Emoji mặt cười vào tin nhắn của em", correct: "Giải trí" },
+      { text: "Tham gia hội thảo video với giáo viên và các bạn cùng lớp", correct: "Học tập" },
+      { text: "Chia sẻ video hài hước cho bạn cùng lớp về một con gấu đang nằm trên băng", correct: "Giải trí" }
+    ],
+    columnLabels: ["Giải trí", "Học tập"]
   },
   {
     id: "spark-l3-ot3-28",
@@ -1724,8 +1725,13 @@ export const SPARK_LEVEL3: IC3Question[] = [
     type: "matching",
     text: "Em viết email cho một công ty để yêu cầu họ giúp đỡ về dự án ở trường. Đây là dạng email có văn phong chuyên nghiệp. Em hãy chọn các tùy chọn đúng trong hộp thoại cho email này.",
     pairs: [
-      { left: "Tới (To): ______________________", right: "thebeautysalonnet@gmail.com" },
-      { left: "Chủ đề (Subject): _______________", right: "Cần hỗ trợ dự án của trường" }
+      { left: "Tới (To): _____________", right: "thebeautysalonnet@gmail.com" },
+      { left: "Chủ đề (Subject): _____________", right: "Cần hỗ trợ dự án của trường" },
+      { right: "Companypro.net@gmail.com"},
+      { right: "@wintersportsc" },
+      { right: "myhealthyeats.com" },
+      { right: "Hãy giúp ngay" },
+      { right: "@companynetpro.com" }
     ]
   },
   {
@@ -1812,14 +1818,15 @@ export const SPARK_LEVEL3: IC3Question[] = [
     program: "spark",
     subsetId: "OT3",
     questionNumber: 34,
-    type: "matching",
+    type: "yes_no",
     text: "Với mỗi câu phát biểu về mục đích của cộng tác kỹ thuật số, hãy chọn Học tập hoặc Giải trí để xác định trường hợp sử dụng đúng.",
-    pairs: [
-      { left: "Hey tớ thấy cậu ở trung tâm mua sắm ngày hôm nay đó. Lol có BFF mới nha!", right: "Giải trí" },
-      { left: "Cảm ơn cậu đã giúp tớ làm bài tập về nhà hôm nay", right: "Học tập" },
-      { left: "Rian đang tìm bạn của mình ở đâu tại trận đấu nhưng rồi cậu ấy phải đi", right: "Giải trí" },
-      { left: "Orson bảo rằng bạn ấy sẽ quay lại ngay sau khi nói chuyện với giáo viên", right: "Học tập" }
-    ]
+    statements: [
+      { text: "Hey tớ thấy cậu ở trung tâm mua sắm ngày hôm nay đó. Lol có BFF mới nha!", correct: "Giải trí" },
+      { text: "Cảm ơn cậu đã giúp tớ làm bài tập về nhà hôm nay", correct: "Học tập" },
+      { text: "Rian đang tìm bạn của mình ở đâu tại trận đấu nhưng rồi cậu ấy phải đi", correct: "Giải trí" },
+      { text: "Orson bảo rằng bạn ấy sẽ quay lại ngay sau khi nói chuyện với giáo viên", correct: "Học tập" }
+    ],
+    columnLabels: ["Giải trí", "Học tập"]
   },
   {
     id: "spark-l3-ot3-35",
@@ -1943,23 +1950,520 @@ export const SPARK_LEVEL3: IC3Question[] = [
     ],
     correctKeys: ["A"]
   },
+// Dữ liệu câu hỏi Spark Level 3 — SPARK_LV3_OT4 (id: "spark-l3-ot4-01" -> "spark-l3-ot4-34", levelId: "spark-level-3", program: "spark", subsetId: "OT4")
+
   {
-    id: "spark-l3-gm1-01",
+    id: "spark-l3-ot4-01",
     levelId: "spark-level-3",
     program: "spark",
-    subsetId: "GM1",
+    subsetId: "OT4",
     questionNumber: 1,
-    order: 10,
     type: "multiple_choice",
-    text: "Hiện tượng có người gửi tin nhắn đe dọa, chê bai xấu xí hoặc tẩy chay bạn bè trên không gian mạng được gọi là gì?",
+    text: "Em hãy cho biết, thu thập dữ liệu là gì?",
     options: [
-      { key: "A", text: "Bắt nạt qua mạng (Cyberbullying)" },
-      { key: "B", text: "Học nhóm vui vẻ" },
-      { key: "C", text: "Trò chơi trí tuệ" },
-      { key: "D", text: "Kết nối cộng đồng văn minh" }
+      { key: "A", text: "Sử dụng phần mềm diệt virus trên máy tính" },
+      { key: "B", text: "Thu thập và ghi lại thông tin từ nhiều nguồn khác nhau" },
+      { key: "C", text: "Luôn cập nhật thiết bị với phần mềm mới nhất" },
+      { key: "D", text: "Đặt mật khẩu mạnh cho tài khoản người dùng" }
     ],
-    correctKeys: ["A"],
-    correctAnswerText: "A. Bắt nạt qua mạng (Cyberbullying)",
-    explanation: "Bắt nạt qua mạng (Cyberbullying) là hành vi xấu cần được ngăn chặn. Em nên báo ngay cho người lớn khi thấy hiện tượng này."
+    correctKeys: ["B"]
+  },
+  {
+    id: "spark-l3-ot4-02",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 2,
+    type: "multiple_choice",
+    text: "Em hãy cho biết, khi nào em cần xin phép chụp ảnh ai đó?",
+    options: [
+      { key: "A", text: "Không bao giờ, việc chụp ảnh ai đó mà không được phép luôn là điều bình thường" },
+      { key: "B", text: "Luôn luôn, bất kể người đó là ai" },
+      { key: "C", text: "Chỉ khi đó là thành viên trong gia đình" },
+      { key: "D", text: "Chỉ khi người đó là người nổi tiếng" }
+    ],
+    correctKeys: ["B"]
+  },
+  {
+    id: "spark-l3-ot4-03",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 3,
+    type: "multiple_choice",
+    text: "Em hãy cho biết, công nghệ thu thập dữ liệu là gì?",
+    options: [
+      { key: "A", text: "Một cách để theo dõi và thu thập dữ liệu từ nhiều nguồn khác nhau bằng công nghệ" },
+      { key: "B", text: "Một công cụ giúp người dùng cộng tác trong các dự án" },
+      { key: "C", text: "Một phương pháp lưu trữ thông tin cá nhân trên ổ cứng" },
+      { key: "D", text: "Một loại trò chơi máy tính thu thập thông tin người chơi" }
+    ],
+    correctKeys: ["A"]
+  },
+  {
+    id: "spark-l3-ot4-04",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 4,
+    type: "multiple_choice",
+    text: "Em hãy cho biết, lựa chọn nào là hành động hợp lý khi sử dụng thiết bị điện tử?",
+    options: [
+      { key: "A", text: "Nghỉ giải lao và giới hạn thời gian sử dụng thiết bị" },
+      { key: "B", text: "Đừng bao giờ sử dụng công nghệ" },
+      { key: "C", text: "Sử dụng thiết bị bao lâu tùy thích mà không bị giới hạn thời gian" },
+      { key: "D", text: "Chỉ sử dụng công nghệ vào ban đêm" }
+    ],
+    correctKeys: ["A"]
+  },
+  {
+    id: "spark-l3-ot4-05",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 5,
+    type: "yes_no",
+    text: "Với mỗi phát biểu về việc đăng ảnh người khác lên mạng xã hội, em hãy chọn Có nếu việc đó cần được họ hoặc người giám hộ của họ cho phép hoặc chọn Không nếu không cần.",
+    statements: [
+      { text: "Một nhân viên muốn đăng hình về một em bé sơ sinh tại nhà trẻ", correct: "True" },
+      { text: "Một tài xế xe buýt muốn đăng hình về một em học sinh cấp một trên xe buýt", correct: "True" },
+      { text: "Một y tá muốn đăng ảnh về một bệnh nhân tại một bệnh viện", correct: "True" }
+    ]
+  },
+  {
+    id: "spark-l3-ot4-06",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 6,
+    type: "multiple_choice",
+    text: "Em hãy cho biết, những tác hại nào có thể xảy ra nếu em xem màn hình quá lâu? (Chọn 2)",
+    options: [
+      { key: "A", text: "Tăng cân" },
+      { key: "B", text: "Suy giảm thính giác" },
+      { key: "C", text: "Rút lui khỏi công nghệ (Technology Withdrawal)" },
+      { key: "D", text: "Khó ngủ" }
+    ],
+    correctKeys: ["A", "D"]
+  },
+  {
+    id: "spark-l3-ot4-07",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 7,
+    type: "multiple_choice",
+    text: "Em hãy cho biết, tùy chọn nào là hành động giúp quản lý dấu chân kỹ thuật số (Digital Footprint) của riêng em?",
+    options: [
+      { key: "A", text: "Chỉ sử dụng Internet trong giờ học" },
+      { key: "B", text: "Hãy đăng bài về người khác trước khi họ đăng bài về em" },
+      { key: "C", text: "Yêu cầu mọi người không đăng bài trực tuyến về em" },
+      { key: "D", text: "Xóa mọi nội dung em tìm thấy trên trực tuyến về bản thân" }
+    ],
+    correctKeys: ["C"]
+  },
+  {
+    id: "spark-l3-ot4-08",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 8,
+    type: "multiple_choice",
+    text: "Có người đã đe dọa sẽ gây hại cho em trên một nền tảng mạng xã hội. Em nên làm gì trước tiên?",
+    options: [
+      { key: "A", text: "Nói cho bạn thân của em" },
+      { key: "B", text: "Chụp ảnh màn hình" },
+      { key: "C", text: "Trả lời với họ rằng: Hãy để tôi yên!" },
+      { key: "D", text: "Viết lại đoạn tin nhắn" }
+    ],
+    correctKeys: ["B"]
+  },
+  {
+    id: "spark-l3-ot4-09",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 9,
+    type: "multiple_choice",
+    text: "Em và các bạn của mình đang trò chuyện khi chơi game trên mạng. Cuộc hội thoại khiến em cảm thấy khó chịu và em lo rằng một người chơi có thể đang bắt nạt người khác. Em nên thực hiện hành động nào?",
+    options: [
+      { key: "A", text: "Chụp ảnh màn hình và chia sẻ với bố mẹ của mình" },
+      { key: "B", text: "Xóa cuộc trò chuyện" },
+      { key: "C", text: "Thoát trò chơi" },
+      { key: "D", text: "Nói với bạn của mình đừng trò chuyện nữa và tập trung vào trò chơi" }
+    ],
+    correctKeys: ["A"]
+  },
+  {
+    id: "spark-l3-ot4-10",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 10,
+    type: "yes_no",
+    text: "Với mỗi câu phát biểu về tác động tiêu cực của bắt nạt trực tuyến (Cyberbullying), em hãy chọn Đúng hoặc Sai.",
+    statements: [
+      { text: "Nạn nhân có thể cảm thấy hoàn toàn bất lực", correct: "True" },
+      { text: "Nạn nhân có thể thu mình lại", correct: "True" },
+      { text: "Nạn nhân có thể bị căng thẳng về lâu dài", correct: "True" }
+    ]
+  },
+  {
+    id: "spark-l3-ot4-11",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 11,
+    type: "yes_no",
+    text: "Em có tạo một blog cho lớp, cho phép những người khác đăng ảnh lên. Với mỗi câu phát biểu về hình ảnh, hãy chọn Có nếu cần có sự cho phép trước khi đăng hình ảnh hoặc chọn Không nếu không cần.",
+    statements: [
+      { text: "Ảnh chụp thầy cô và các phụ huynh tại một sự kiện công", correct: "False" },
+      { text: "Ảnh của khối lớp 3", correct: "True" },
+      { text: "Ảnh kỷ yếu của học sinh được chụp chuyên nghiệp", correct: "True" },
+      { text: "Các hình ảnh của Creative Commons", correct: "False" }
+    ]
+  },
+  {
+    id: "spark-l3-ot4-12",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 12,
+    type: "multiple_choice",
+    text: "Em từng chia sẻ với một người bạn tên tài khoản và mật khẩu của một ứng dụng truyền phát phim. Em nhận ra rằng bây giờ người khác có thể xem được lịch sử xem phim của mình. Em muốn ngừng việc người khác có thể xem lịch sử xem phim của mình, em nên làm gì?",
+    options: [
+      { key: "A", text: "Kết nối ứng dụng với một mạng riêng ảo (VPN) khi xem phim" },
+      { key: "B", text: "Đổi mật khẩu và không chia sẻ mật khẩu mới với bạn của em" },
+      { key: "C", text: "Xóa lịch sử trình duyệt trên thiết bị của em" },
+      { key: "D", text: "Tải phần mềm chống virus trên thiết bị của em" }
+    ],
+    correctKeys: ["B"]
+  },
+  {
+    id: "spark-l3-ot4-13",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 13,
+    type: "matching",
+    text: "Em nghi ngờ một người lớn đã liên hệ với em một cách không phù hợp trên mạng. Chuyện này cần phải được báo cáo. Các bước báo cáo nên được thực hiện theo thứ tự như thế nào? Em hãy di chuyển tất cả các bước đến phần trả lời và đặt theo thứ tự đúng.",
+    pairs: [
+      { left: "Chụp ảnh màn hình", right: "Bước 1" },
+      { left: "Kể cho một người lớn mà em tin tưởng", right: "Bước 2" },
+      { left: "Liên hệ cơ quan hành pháp và báo cáo chuyện này", right: "Bước 3" },
+      { left: "Làm theo sự hướng dẫn của cơ quan hành pháp", right: "Bước 4" }
+    ]
+  },
+  {
+    id: "spark-l3-ot4-14",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 14,
+    type: "yes_no",
+    text: "Với mỗi câu phát biểu, em hãy chọn Có nếu phát biểu đó thể hiện sự thay đổi hành vi vì bị bắt nạt trực tuyến hoặc chọn Không nếu không phải.",
+    statements: [
+      { text: "Nạn nhân có thể ngừng sử dụng mạng xã hội", correct: "True" },
+      { text: "Nạn nhân có thể tham gia nhiều buổi họp mặt xã hội và sự kiện hơn", correct: "False" },
+      { text: "Nạn nhân có thể cảm thấy khó tập trung vào việc học ở trường", correct: "True" }
+    ]
+  },
+  {
+    id: "spark-l3-ot4-15",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 15,
+    type: "yes_no",
+    text: "Với mỗi phát biểu về việc chụp ảnh người khác, em hãy chọn Có nếu cần được họ cho phép hoặc chọn Không nếu không cần.",
+    statements: [
+      { text: "Một đội điền kinh xuyên quốc gia đang chạy trên đường", correct: "False" },
+      { text: "Một khách hàng trong phòng thử đồ tại một trung tâm mua sắm", correct: "True" },
+      { text: "Một chiếc xe hơi thể thao đắt tiền trong bãi đỗ xe", correct: "False" }
+    ]
+  },
+  {
+    id: "spark-l3-ot4-16",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 16,
+    type: "yes_no",
+    text: "Rian vừa đăng video trực tiếp khi đang đi du lịch với gia đình. Bài đăng nêu cả địa điểm và số ngày đi chơi của cả gia đình. Em cần xác định các rủi ro liên quan đến bài đăng này. Với mỗi câu phát biểu về bài đăng, hãy chọn Đúng hoặc Sai.",
+    statements: [
+      { text: "Kẻ cắp có thể biết được rằng gia đình của Rian không có ở nhà và có thể đột nhập để ăn trộm", correct: "True" },
+      { text: "Một tội phạm có thể chọn gia đình của Rian làm mục tiêu vì biết được vị trí chính xác của họ", correct: "True" },
+      { text: "Một kẻ lừa đảo có thể theo dõi hoạt động gia đình của Rian và dùng thông tin đó vì lợi ích cá nhân", correct: "True" }
+    ]
+  },
+  {
+    id: "spark-l3-ot4-17",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 17,
+    type: "yes_no",
+    text: "Em có tạo một blog cho lớp, cho phép những người khác đăng ảnh lên. Với mỗi câu phát biểu về hình ảnh, hãy chọn Có nếu việc đó cần được cho phép hoặc chọn Không nếu không cần.",
+    statements: [
+      { text: "Một học sinh chụp ảnh giáo viên đang giảng bài", correct: "True" },
+      { text: "Một phụ huynh muốn đăng ảnh về một đứa trẻ khác đến dự bữa tiệc sinh nhật", correct: "True" },
+      { text: "Một học sinh quay video về cuộc thi thể thao ngoài trời", correct: "False" }
+    ]
+  },
+  {
+    id: "spark-l3-ot4-18",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 18,
+    type: "multiple_choice",
+    text: "Em hãy cho biết, vì sao em nên ý thức về những phát biểu mình đăng trên mạng xã hội?",
+    options: [
+      { key: "A", text: "Việc đăng thông tin sai trên mạng xã hội là bất hợp pháp" },
+      { key: "B", text: "Dữ liệu em đăng có tác động đến điểm uy tín của em" },
+      { key: "C", text: "Các trang mạng xã hội thu thập dữ liệu và có thể lưu trữ rất lâu, kể cả nếu em đã xóa dữ liệu" },
+      { key: "D", text: "Các phát biểu của em cần phải đại diện cho thông tin thực tế và không được dựa trên ý kiến của chính em" }
+    ],
+    correctKeys: ["C"]
+  },
+  {
+    id: "spark-l3-ot4-19",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 19,
+    type: "multiple_choice",
+    text: "Giáo viên vừa đăng một hình ảnh về em và các học sinh khác trên mạng xã hội. Em không muốn hình của mình có trên Internet. Em nên làm gì trước tiên?",
+    options: [
+      { key: "A", text: "Chụp ảnh giáo viên và đăng trên trang của em" },
+      { key: "B", text: "Liên hệ với hiệu trưởng" },
+      { key: "C", text: "Thuê một luật sư" },
+      { key: "D", text: "Yêu cầu giáo viên xóa hình" }
+    ],
+    correctKeys: ["D"]
+  },
+  {
+    id: "spark-l3-ot4-20",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 20,
+    type: "multiple_choice",
+    text: "Em nhận ra rằng mình đã đăng thông tin không phù hợp hoặc chia sẻ quá mức trên mạng. Em nên làm gì trước tiên?",
+    options: [
+      { key: "A", text: "Xóa nội dung đó" },
+      { key: "B", text: "Nói với cha mẹ" },
+      { key: "C", text: "Không làm gì" },
+      { key: "D", text: "Báo cáo với cảnh sát" }
+    ],
+    correctKeys: ["A"]
+  },
+  {
+    id: "spark-l3-ot4-21",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 21,
+    type: "yes_no",
+    text: "Với mỗi phát biểu, em hãy chọn Có nếu cần xin phép trước khi đăng ảnh hoặc chọn Không nếu không cần.",
+    statements: [
+      { text: "Em chụp ảnh những người hâm mộ ở một cuộc thi điền kinh", correct: "False" },
+      { text: "Em chụp ảnh mình và bạn thân tại nhà của mình", correct: "True" },
+      { text: "Em chụp ảnh mình và hai người bạn khác tại trung tâm mua sắm", correct: "True" }
+    ]
+  },
+  {
+    id: "spark-l3-ot4-22",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 22,
+    type: "yes_no",
+    text: "Hãy chọn Có nếu câu phát biểu đó nói về ảnh hưởng của bắt nạt trực tuyến (Cyberbullying) hoặc chọn Không nếu không phải.",
+    statements: [
+      { text: "Đạt điểm cao hơn ở trường", correct: "False" },
+      { text: "Suy giảm lòng tự trọng", correct: "True" },
+      { text: "Khó ngủ", correct: "True" }
+    ]
+  },
+  {
+    id: "spark-l3-ot4-23",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 23,
+    type: "yes_no",
+    text: "Với mỗi câu phát biểu về việc sử dụng thiết bị, em hãy chọn Đúng nếu đó là một lựa chọn lành mạnh hoặc chọn Sai nếu lựa chọn đó không lành mạnh.",
+    statements: [
+      { text: "Tạm ngưng sử dụng thiết bị sau mỗi 20 phút", correct: "True" },
+      { text: "Để điện thoại cạnh giường ngủ để em có thể sử dụng chức năng báo thức", correct: "False" },
+      { text: "Chớp mắt thường xuyên để giảm mỏi mắt", correct: "True" }
+    ]
+  },
+  {
+    id: "spark-l3-ot4-24",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 24,
+    type: "yes_no",
+    text: "Với mỗi câu phát biểu về việc thu thập dữ liệu, em hãy chọn Có nếu nguồn đó thu thập dữ liệu về hoạt động sử dụng của em hoặc chọn Không nếu không phải.",
+    statements: [
+      { text: "Google", correct: "True" },
+      { text: "GPS ô tô", correct: "True" },
+      { text: "Điện thoại thông minh", correct: "True" },
+      { text: "Mạng xã hội", correct: "True" }
+    ]
+  },
+  {
+    id: "spark-l3-ot4-25",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 25,
+    type: "yes_no",
+    text: "Với mỗi phát biểu về chia sẻ quá mức, em hãy chọn Có nếu việc đó là chia sẻ quá mức hoặc chọn Không nếu không phải.",
+    statements: [
+      { text: "Đăng ảnh trực tiếp khi em đang đi du lịch", correct: "True" },
+      { text: "Đăng ảnh của em và gia đình", correct: "False" },
+      { text: "Gắn thẻ (tag) tên của bạn bè trên các bài đăng mạng xã hội mà không xin phép", correct: "True" }
+    ]
+  },
+  {
+    id: "spark-l3-ot4-26",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 26,
+    type: "multiple_choice",
+    text: "Em hãy cho biết, tùy chọn nào sau đây là lợi ích khi cộng tác với người khác? (Chọn 2)",
+    options: [
+      { key: "A", text: "Tiết kiệm thời gian" },
+      { key: "B", text: "Làm việc một mình" },
+      { key: "C", text: "Đồng quan điểm" },
+      { key: "D", text: "Đa dạng quan điểm" }
+    ],
+    correctKeys: ["A", "D"]
+  },
+  {
+    id: "spark-l3-ot4-27",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 27,
+    type: "matching",
+    text: "Em hãy di chuyển mỗi kiểu hợp tác kỹ thuật số từ danh sách ở bên phải sang ví dụ tương ứng ở bên trái.",
+    pairs: [
+      { left: "Cộng tác đồng bộ", right: "Em tổ chức một hội thảo video cho đội bóng chuyền để có thể bàn bạc về các chiến thuật mới" },
+      { left: "Cộng tác không đồng bộ", right: "Em lên lịch gửi email sau giờ học để hỏi người bạn của mình về các mẹo cải thiện bài tập" },
+      { left: "Đồng tác giả", right: "Em và bạn cùng lớp mỗi người tạo 5 trang chiếu cho bài trình chiếu về động vật hoang dã" }
+    ]
+  },
+  {
+    id: "spark-l3-ot4-28",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 28,
+    type: "multiple_choice",
+    text: "Rian muốn cộng tác với một nhóm để làm bài tập của mình. Bạn ấy sẽ nhận được lợi ích gì từ việc này? (Chọn 2)",
+    options: [
+      { key: "A", text: "Nhiều ý tưởng sáng tạo hơn" },
+      { key: "B", text: "Chia sẻ bớt khối lượng công việc" },
+      { key: "C", text: "Đạt được điểm số cao nhất" },
+      { key: "D", text: "Có nhiều quyền kiểm soát hơn đối với bài tập" }
+    ],
+    correctKeys: ["A", "B"]
+  },
+  {
+    id: "spark-l3-ot4-29",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 29,
+    type: "multiple_choice",
+    text: "Em hãy cho biết, hành động nào có các lợi ích như: tiết kiệm thời gian, khám phá nhiều quan điểm đa dạng và có thể phân chia công việc cho phù hợp với thế mạnh cá nhân?",
+    options: [
+      { key: "A", text: "Sử dụng một quy trình cộng tác" },
+      { key: "B", text: "Áp dụng các công cụ quản lý thông tin" },
+      { key: "C", text: "Sử dụng công cụ thu thập dữ liệu" },
+      { key: "D", text: "Hành động của công dân kỹ thuật số tích cực" }
+    ],
+    correctKeys: ["A"]
+  },
+  {
+    id: "spark-l3-ot4-30",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 30,
+    type: "matching",
+    text: "Em hãy di chuyển từng thuật ngữ từ danh sách ở bên phải sang phát biểu tương ứng ở bên trái.",
+    pairs: [
+      { left: "Đồng tác giả", right: "Một quy trình mà ở đó nhiều người cùng tạo ra một sản phẩm" },
+      { left: "Cộng tác đồng bộ", right: "Một quy trình mà ở đó nhiều người hợp tác cùng lúc để tạo ra một sản phẩm" },
+      { left: "Cộng tác không đồng bộ", right: "Một quy trình mà ở đó nhiều người sử dụng các tài liệu dùng chung để tạo ra một sản phẩm theo thời gian riêng" }
+    ]
+  },
+  {
+    id: "spark-l3-ot4-31",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 31,
+    type: "multiple_choice",
+    text: "Ken và Orson đều đang ở nhà. Họ có thể làm bài tập về nhà cùng nhau và cùng lúc qua hình thức kỹ thuật số nào?",
+    options: [
+      { key: "A", text: "Viết ghi chú cho nhau" },
+      { key: "B", text: "Gửi email vào buổi sáng" },
+      { key: "C", text: "Tạo một hội thảo video lúc 6 giờ chiều" },
+      { key: "D", text: "Chụp ảnh để chia sẻ ở trường" }
+    ],
+    correctKeys: ["C"]
+  },
+  {
+    id: "spark-l3-ot4-32",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 32,
+    type: "matching",
+    text: "Em hãy di chuyển từng thuật ngữ từ danh sách ở bên phải sang tình huống phù hợp tương ứng ở bên trái.",
+    pairs: [
+      { left: "Cộng tác không đồng bộ", right: "Em và bốn học sinh khác làm bài tập nhóm tại nhà bằng cách sử dụng một tài liệu dùng chung" },
+      { left: "Đồng tác giả", right: "Em và một bạn cùng lớp tạo một ứng dụng bằng cách hợp tác ở lớp và làm việc một mình khi ở nhà" },
+      { left: "Cộng tác đồng bộ", right: "Em và một bạn cùng lớp ngồi trong thư viện để cùng thiết kế trang web cho lớp" }
+    ]
+  },
+  {
+    id: "spark-l3-ot4-33",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 33,
+    type: "multiple_choice",
+    text: "Em hãy cho biết, công nghệ hỗ trợ làm việc từ xa và linh hoạt tại nơi làm việc như thế nào?",
+    options: [
+      { key: "A", text: "Bằng cách cung cấp các công cụ và phần mềm để cộng tác và liên lạc từ xa" },
+      { key: "B", text: "Việc đó hạn chế quyền truy cập vào thông tin liên quan đến công việc" },
+      { key: "C", text: "Bằng cách không khuyến khích việc sử dụng thiết bị di động và máy tính xách tay" },
+      { key: "D", text: "Bằng cách yêu cầu nhân viên phải luôn có mặt tại văn phòng" }
+    ],
+    correctKeys: ["A"]
+  },
+  {
+    id: "spark-l3-ot4-34",
+    levelId: "spark-level-3",
+    program: "spark",
+    subsetId: "OT4",
+    questionNumber: 34,
+    type: "yes_no",
+    text: "Em hãy chọn Có nếu là lợi ích của việc cộng tác và chọn Không nếu không phải.",
+    statements: [
+      { text: "Dữ liệu có giá trị hơn khi có nhiều người xem nó", correct: "False" },
+      { text: "Chia sẻ khối lượng công việc giúp tiết kiệm thời gian", correct: "True" },
+      { text: "Những quan điểm đa dạng được chia sẻ", correct: "True" },
+      { text: "Nhiệm vụ có thể phù hợp với kỹ năng của mỗi người", correct: "True" }
+    ]
   }
 ];

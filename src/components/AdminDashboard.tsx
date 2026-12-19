@@ -602,7 +602,7 @@ export default function AdminDashboard({
 
     let options: Array<{ key: string; text: string }> | undefined = undefined;
     let finalCorrectKeys: string[] | undefined = undefined;
-    let pairs: { left: string; right: string }[] | undefined = undefined;
+    let pairs: { left?: string; right: string; leftImage?: string; rightImage?: string }[] | undefined = undefined;
 
     let statements:
     | { text: string; correct: "True" | "False" }[]
@@ -642,16 +642,21 @@ export default function AdminDashboard({
         finalCorrectKeys = undefined;
     } else if (qType === "matching") {
       const validPairs = matchingPairs
-        .map((p) => ({ 
-          left: p.left.trim(), 
-          right: p.right.trim(),
-          leftImage: p.leftImage?.trim() || undefined,
-          rightImage: p.rightImage?.trim() || undefined
-        }))
-        .filter((p) => p.left && p.right);
+        .map((p) => {
+          const leftTrim = p.left.trim();
+          const rightTrim = p.right.trim();
+          return {
+            ...(leftTrim ? { left: leftTrim } : {}),
+            right: rightTrim,
+            leftImage: p.leftImage?.trim() || undefined,
+            rightImage: p.rightImage?.trim() || undefined
+          };
+        })
+        .filter((p) => p.right);
 
-      if (validPairs.length < 2) {
-        alert("Vui lòng nhập đầy đủ ít nhất 2 cặp ghép nối hợp lệ (cả Cột trái và Cột phải).");
+      const fullPairsCount = validPairs.filter((p) => Boolean(p.left)).length;
+      if (fullPairsCount < 2) {
+        alert("Vui lòng nhập tối thiểu 2 cặp ghép nối có đủ Cột trái và Cột phải (có thể thêm dòng chỉ có Cột phải làm đáp án gây nhiễu).");
         return;
       }
       pairs = validPairs;
@@ -681,7 +686,10 @@ export default function AdminDashboard({
         )
         .join("\n");      
     } else if (qType === "matching" && pairs) {
-      defaultAnswerText = pairs.map((p) => `• ${p.left} ➔ ${p.right}`).join("\n");
+      defaultAnswerText = pairs
+        .filter((p) => Boolean(p.left))
+        .map((p) => `• ${p.left} ➔ ${p.right}`)
+        .join("\n");
     }
 
     try {
@@ -1827,7 +1835,7 @@ export default function AdminDashboard({
                               <div className="space-y-1">
                                 <div className="flex items-center justify-between">
                                   <label className="block text-[9px] font-mono text-slate-500 uppercase font-bold">
-                                    Thuật ngữ (Vế trái)
+                                    Thuật ngữ (để trống = gây nhiễu)
                                   </label>
                                   {pair.leftImage ? (
                                     <button
@@ -2471,21 +2479,29 @@ export default function AdminDashboard({
                             <div className="grid grid-cols-1 gap-1.5">
                               {q.pairs.map((pair: any, pIdx: number) => (
                                 <div key={pIdx} className="flex items-center gap-2 text-xs bg-slate-50 p-2 rounded-lg border border-slate-150">
-                                  <div className="flex items-center gap-1.5 shrink-0">
-                                    {pair.leftImage && (
-                                      <img
-                                        src={pair.leftImage}
-                                        alt={pair.left}
-                                        className="w-7 h-7 rounded border border-slate-300 object-contain bg-white shrink-0 cursor-pointer"
-                                        onClick={() => setPreviewImage(pair.leftImage)}
-                                        title="Bấm để xem ảnh"
-                                      />
-                                    )}
-                                    <span className="font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-150 text-[11px] font-mono">
-                                      {pair.left}
+                                  {pair.left ? (
+                                    <>
+                                      <div className="flex items-center gap-1.5 shrink-0">
+                                        {pair.leftImage && (
+                                          <img
+                                            src={pair.leftImage}
+                                            alt={pair.left}
+                                            className="w-7 h-7 rounded border border-slate-300 object-contain bg-white shrink-0 cursor-pointer"
+                                            onClick={() => setPreviewImage(pair.leftImage)}
+                                            title="Bấm để xem ảnh"
+                                          />
+                                        )}
+                                        <span className="font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-150 text-[11px] font-mono">
+                                          {pair.left}
+                                        </span>
+                                      </div>
+                                      <span className="text-slate-400 font-bold">➔</span>
+                                    </>
+                                  ) : (
+                                    <span className="font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 text-[10px] font-mono shrink-0 uppercase">
+                                      Gây nhiễu
                                     </span>
-                                  </div>
-                                  <span className="text-slate-400 font-bold">➔</span>
+                                  )}
                                   <div className="flex items-center gap-1.5 min-w-0 flex-1">
                                     {pair.rightImage && (
                                       <img
@@ -2509,7 +2525,7 @@ export default function AdminDashboard({
                         <div className="text-[11px] font-medium text-slate-500 bg-white p-2 rounded-lg border border-slate-100">
                           <strong className="text-slate-700">Đáp án: </strong>
                           <span className="whitespace-pre-line">
-                            {q.correctAnswerText || (q.pairs ? q.pairs.map((p: any) => `• ${p.left} ➔ ${p.right}`).join("\n") : q.correctKeys?.join(", "))}
+                            {q.correctAnswerText || (q.pairs ? q.pairs.filter((p: any) => p.left).map((p: any) => `• ${p.left} ➔ ${p.right}`).join("\n") : q.correctKeys?.join(", "))}
                           </span>
                         </div>
                       </div>

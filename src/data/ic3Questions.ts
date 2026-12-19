@@ -44,7 +44,7 @@ export interface IC3Question {
   correctAnswerText?: string; // Hiển thị lời giải / đáp án đúng (tùy chọn)
   correctKeys?: string[]; // Phím đáp án đúng (ví dụ: ["B"] cho trắc nghiệm, ["True"] hoặc ["False"] cho Đúng/Sai)
   pairs?: { 
-    left: string; 
+    left?: string; 
     right: string;
     leftImage?: string; // Hình ảnh gắn với vế trái (thuật ngữ/đối tượng)
     rightImage?: string; // Hình ảnh gắn với vế phải (định nghĩa/thẻ kéo thả)

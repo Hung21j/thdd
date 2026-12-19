@@ -257,9 +257,11 @@ export default function IC3QuestionBank({
       try {
         const parsed = JSON.parse(ans) as Record<string, string>;
         if (!question.pairs) return false;
-        // Verify every pair is correct
-        for (const p of question.pairs) {
-          if (parsed[p.left] !== p.right) {
+        const requiredPairs = question.pairs.filter((p) => Boolean(p.left && p.left.trim()));
+        if (requiredPairs.length === 0) return false;
+        // Verify every pair that has a left term is correctly matched (right-only items are distractors)
+        for (const p of requiredPairs) {
+          if (parsed[p.left!] !== p.right) {
             return false;
           }
         }
@@ -1965,20 +1967,25 @@ export default function IC3QuestionBank({
                       
 
                       {/* Matching (Ghép nối / Kéo thả) Question Interface */}
-                      {q.type === "matching" && q.pairs && (
+                      {q.type === "matching" && q.pairs && (() => {
+                        const leftPairs = q.pairs.filter((p) => Boolean(p.left && p.left.trim()));
+                        const hasDistractors = q.pairs.length > leftPairs.length;
+
+                        return (
                         <div className="space-y-4 pt-1">
 
                           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 items-start">
                             {/* Left Column: Terms to Match */}
                             <div className="md:col-span-1 lg:col-span-7 space-y-3">
                               <span className="text-xs font-black text-slate-300 block uppercase font-mono tracking-wider">
-                                DANH SÁCH THUẬT NGỮ ({q.pairs.length})
+                                DANH SÁCH THUẬT NGỮ ({leftPairs.length})
                               </span>
-                              {q.pairs.map((pair) => {
+                              {leftPairs.map((pair) => {
+                                const leftKey = pair.left!;
                                 const matchedDef = (() => {
                                   try {
                                     const parsed = JSON.parse(userAns || "{}");
-                                    return parsed[pair.left] as string | undefined;
+                                    return parsed[leftKey] as string | undefined;
                                   } catch (e) {
                                     return undefined;
                                   }
@@ -2002,21 +2009,21 @@ export default function IC3QuestionBank({
 
                                 return (
                                   <div 
-                                    key={pair.left} 
+                                    key={leftKey} 
                                     className="flex flex-col sm:flex-row items-stretch gap-2.5 bg-white/[0.04] p-3 rounded-xl border border-white/12 transition-all hover:border-white/25 shadow-xs"
                                     onDragOver={(e) => {
                                       handleDragOver(e);
                                       handleDragAutoScroll(e);
                                     }}
-                                    onDrop={(e) => handleDrop(e, pair.left)}
+                                    onDrop={(e) => handleDrop(e, leftKey)}
                                   >
                                     {/* Term description */}
                                     {(() => {
-                                      const termImage = normalizeImagePath(pair.leftImage || (isImageSource(pair.left) ? pair.left : undefined));
-                                      const isLeftUrl = isImageSource(pair.left);
+                                      const termImage = normalizeImagePath(pair.leftImage || (isImageSource(leftKey) ? leftKey : undefined));
+                                      const isLeftUrl = isImageSource(leftKey);
                                       const displayLabel = isLeftUrl 
-                                        ? (pair.left.includes("12a") ? "Hình 1" : pair.left.includes("12c") ? "Hình 2" : pair.left.includes("12d") ? "Hình 3" : pair.left.includes("12b") ? "Hình 4" : "Hình ảnh")
-                                        : pair.left;
+                                        ? (leftKey.includes("12a") ? "Hình 1" : leftKey.includes("12c") ? "Hình 2" : leftKey.includes("12d") ? "Hình 3" : leftKey.includes("12b") ? "Hình 4" : "Hình ảnh")
+                                        : leftKey;
 
                                       return (
                                         <div className="sm:w-2/5 md:w-1/3 min-w-[130px] flex flex-col items-center justify-center p-3 bg-[var(--lamp-focus-glow)] border border-[var(--lamp-accent)]/40 text-white rounded-xl shadow-xs shrink-0 font-mono font-bold text-xs sm:text-sm text-center break-words gap-2">
@@ -2049,10 +2056,10 @@ export default function IC3QuestionBank({
                                       onClick={() => {
                                         if (appMode === "training" && isChecked) return;
                                         if (selectedPoolDef) {
-                                          handleMatch(pair.left, selectedPoolDef);
+                                          handleMatch(leftKey, selectedPoolDef);
                                           setSelectedPoolDef(null);
                                         } else if (matchedDef) {
-                                          handleUnmatch(pair.left);
+                                          handleUnmatch(leftKey);
                                         }
                                       }}
                                       className={`flex-1 min-h-[58px] p-2.5 rounded-lg border text-xs sm:text-sm leading-relaxed cursor-pointer transition flex items-center justify-between gap-2.5 relative select-none break-words ${slotStyle}`}
@@ -2086,7 +2093,7 @@ export default function IC3QuestionBank({
                                               type="button"
                                               onClick={(e) => {
                                                 e.stopPropagation();
-                                                handleUnmatch(pair.left);
+                                                handleUnmatch(leftKey);
                                               }}
                                               className="p-1 hover:bg-white/10 text-slate-400 hover:text-rose-300 rounded transition shrink-0 cursor-pointer"
                                               title="Gỡ ghép nối"
@@ -2131,7 +2138,10 @@ export default function IC3QuestionBank({
                               </div>
 
                               <div className="text-[11px] font-semibold text-slate-200 bg-[var(--lamp-focus-glow)] border border-[var(--lamp-accent)]/30 p-2.5 rounded-xl flex items-center gap-2">
-                                <span>💡 <b>Mẹo:</b> Kéo thả hoặc nhấp chọn đáp án rồi nhấp vào ô thuật ngữ cần ghép!</span>
+                                <span>
+                                  💡 <b>Mẹo:</b> Kéo thả hoặc nhấp chọn đáp án rồi nhấp vào ô thuật ngữ cần ghép!
+                                  {hasDistractors && " (Có phương án dư không cần dùng)"}
+                                </span>
                               </div>
 
                               <div className="flex-1 space-y-2.5 max-h-[480px] overflow-y-auto pr-1 bg-black/25 p-3 rounded-xl border border-white/12 min-h-[220px]">
@@ -2210,7 +2220,8 @@ export default function IC3QuestionBank({
                             </div>
                           </div>
                         </div>
-                      )}
+                        );
+                      })()}
 
                     </motion.div>
                   </AnimatePresence>
@@ -2627,15 +2638,20 @@ export default function IC3QuestionBank({
                         })()}
 
                         {/* Matching answers breakdown */}
-                        {q.type === "matching" && q.pairs && (
+                        {q.type === "matching" && q.pairs && (() => {
+                          const leftPairs = q.pairs.filter((p) => Boolean(p.left && p.left.trim()));
+                          const distractorRights = q.pairs.filter((p) => !p.left || !p.left.trim());
+
+                          return (
                           <div className="space-y-2.5 pt-1">
                             <span className="text-xs font-bold text-slate-300 block uppercase font-mono">Chi tiết ghép đôi của bạn:</span>
                             <div className="grid grid-cols-1 gap-2.5">
-                              {q.pairs.map((pair) => {
+                              {leftPairs.map((pair) => {
+                                const leftKey = pair.left!;
                                 const matchedDef = (() => {
                                   try {
                                     const parsed = JSON.parse(ans || "{}");
-                                    return parsed[pair.left] as string | undefined;
+                                    return parsed[leftKey] as string | undefined;
                                   } catch (e) {
                                     return undefined;
                                   }
@@ -2655,14 +2671,14 @@ export default function IC3QuestionBank({
                                 }
 
                                 return (
-                                  <div key={pair.left} className={`p-3.5 rounded-xl text-xs md:text-sm flex flex-col gap-2 ${rowStyle}`}>
+                                  <div key={leftKey} className={`p-3.5 rounded-xl text-xs md:text-sm flex flex-col gap-2 ${rowStyle}`}>
                                     <div className="flex items-center justify-between gap-2 flex-wrap">
                                       {(() => {
-                                        const reviewImg = normalizeImagePath(pair.leftImage || (isImageSource(pair.left) ? pair.left : undefined));
-                                        const isLeftUrl = isImageSource(pair.left);
+                                        const reviewImg = normalizeImagePath(pair.leftImage || (isImageSource(leftKey) ? leftKey : undefined));
+                                        const isLeftUrl = isImageSource(leftKey);
                                         const displayLabel = isLeftUrl 
-                                          ? (pair.left.includes("12a") ? "Hình 1" : pair.left.includes("12c") ? "Hình 2" : pair.left.includes("12d") ? "Hình 3" : pair.left.includes("12b") ? "Hình 4" : "Hình ảnh")
-                                          : pair.left;
+                                          ? (leftKey.includes("12a") ? "Hình 1" : leftKey.includes("12c") ? "Hình 2" : leftKey.includes("12d") ? "Hình 3" : leftKey.includes("12b") ? "Hình 4" : "Hình ảnh")
+                                          : leftKey;
 
                                         return (
                                           <div className="flex items-center gap-2.5">
@@ -2713,8 +2729,25 @@ export default function IC3QuestionBank({
                                 );
                               })}
                             </div>
+
+                            {distractorRights.length > 0 && (
+                              <div className="text-xs text-slate-300 bg-white/[0.03] border border-white/10 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center gap-2">
+                                <span className="font-mono font-bold text-amber-300/90 uppercase text-[11px]">
+                                  Phương án gây nhiễu (không ghép):
+                                </span>
+                                {distractorRights.map((d, dIdx) => (
+                                  <span
+                                    key={`${d.right}-${dIdx}`}
+                                    className="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/15 text-slate-200 font-medium"
+                                  >
+                                    {d.right}
+                                  </span>
+                                ))}
+                              </div>
+                            )}
                           </div>
-                        )}
+                          );
+                        })()}
                       </div>
                     );
                   })}
