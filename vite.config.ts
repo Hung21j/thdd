@@ -5,7 +5,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/thdd/',
+    // GitHub Pages serves the site from /thdd/; Vercel and local dev serve from the root.
+    base: process.env.GITHUB_ACTIONS === 'true' ? '/thdd/' : '/',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
