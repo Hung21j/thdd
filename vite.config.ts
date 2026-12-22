@@ -5,7 +5,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/thdd/',
+    // GitHub Pages serves the site from /thdd/; Vercel and local dev serve from the root.
+    base: process.env.GITHUB_ACTIONS === 'true' ? '/thdd/' : '/',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
@@ -13,6 +14,7 @@ export default defineConfig(() => {
       },
     },
     server: {
+      allowedHosts: ['sb-5nivd32x7w4n.vercel.run'],
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
